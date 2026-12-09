@@ -56,6 +56,23 @@ body{background-color:#5552a0;background-image:radial-gradient(ellipse at 8% 8%,
 .music-dock{position:fixed;z-index:12;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:min(390px,calc(100vw - 24px));max-height:85vh;max-height:85dvh;overflow:auto;padding:15px;border:1px solid #e4c9ff99;border-radius:20px;background:linear-gradient(145deg,#52478feF,#30285ef8);color:#fff4ff;box-shadow:0 12px 45px #21184988;overscroll-behavior:contain;font-family:var(--sans);text-align:left}
 .music-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.music-head h2{font:italic 500 25px/1.15 var(--dream-serif);margin:3px 0}.music-kicker{font-size:9px;letter-spacing:.17em;color:#e6c8ff}.music-head-actions{display:flex;gap:5px;flex:none}.music-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#e9ccff17;color:#fff1ff;border:1px solid #efd8ff60;font-size:23px;line-height:1;cursor:pointer}.music-setup label{font-size:12px;display:block;margin:8px 0 5px}.music-dock input[type=url]{font-size:16px;padding:10px;min-height:44px;width:100%;background:#25203f;color:#fff5ff}.music-form-row{display:flex;gap:7px;margin-top:8px}.music-form-row button{border:1px solid #ebd2ff70;border-radius:999px;min-height:42px;padding:8px 13px;font-size:12px}.music-apply{background:#dfc3ff;color:#36264d;flex:1}.music-outline{background:#ffffff12;color:#fff3ff}.music-caption{color:#e1d5f6;font-size:11px;line-height:1.5;margin:8px 0 3px}.music-player{margin-top:9px;border-radius:10px;overflow:hidden;background:#171429}.music-player iframe{display:block;width:100%;border:0;min-height:152px;background:#171429}.music-player iframe.youtube-frame{height:210px;min-height:200px}.music-player audio{display:block;width:100%;height:54px}.music-audio-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;margin:8px 0}.music-audio-controls label{display:flex;align-items:center;gap:7px;white-space:nowrap}.music-audio-controls input[type=range]{width:80px;accent-color:#dac2ff}.music-source{display:inline-block;color:#e8d5ff;font-size:12px;text-decoration:underline;padding:8px 0 1px}.music-dock.folded .music-head{margin-bottom:0}.music-dock[hidden],.music-dock [hidden]{display:none!important}
 @media(max-width:480px){.music-dock{right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100vw - 16px);padding:12px;max-height:80dvh}.music-head h2{font-size:23px}.music-icon{width:34px;height:34px}}
+</style><style>
+/* Music-only update: keep active media mounted when minimized. */
+.music-dock.compact{width:min(276px,calc(100vw - 16px));padding:8px;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));border-radius:16px}
+.music-dock.compact .music-head{margin-bottom:5px;gap:5px}
+.music-dock.compact .music-head h2{font-size:17px;line-height:1.12}
+.music-dock.compact .music-kicker,.music-dock.compact #musicFold,.music-dock.compact #musicExternal{display:none}
+.music-dock.compact .music-icon{width:30px;height:30px;font-size:17px}
+.music-dock.compact .music-player{margin-top:3px}
+.music-dock.compact .music-player iframe.youtube-frame{height:200px!important;min-height:200px}
+.music-dock.compact .music-caption{font-size:10px;line-height:1.35;margin:4px 2px 0}
+.music-head-actions{gap:4px}
+#musicStop{font-size:15px}
+.music-bubble{position:fixed;z-index:12;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:5px;align-items:center;padding:5px;border:1px solid #e4c9ffaa;border-radius:999px;background:#514789f2;box-shadow:0 6px 24px #25204470}
+.music-bubble[hidden]{display:none!important}
+.music-bubble button{display:grid;place-items:center;width:40px;height:40px;border:1px solid #e8d2ff60;border-radius:50%;background:#e4c9ff22;color:#fff3ff;font-size:20px;line-height:1;cursor:pointer}
+.music-bubble #musicBubbleStop{width:32px;height:32px;font-size:13px}
+@media(max-width:365px){.music-head h2{font-size:19px}.music-head-actions .music-icon{width:30px;height:30px;font-size:18px}.music-dock.compact .music-head h2{font-size:16px}}
 </style></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -261,7 +278,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='o
 boot();
 </script>
 <aside id="musicDock" class="music-dock" aria-label="Khám phá phổ nhạc" hidden>
-  <div class="music-head"><div><span class="music-kicker">✦ DREAM RADIO</span><h2>Khám phá phổ nhạc</h2></div><div class="music-head-actions"><button id="musicFold" class="music-icon" type="button" aria-label="Thu gọn cài đặt nhạc" aria-expanded="true" title="Thu gọn cài đặt">−</button><button id="musicClose" class="music-icon" type="button" aria-label="Đóng trình phát và dừng nhạc" title="Đóng và dừng">×</button></div></div>
+  <div class="music-head"><div><span class="music-kicker">✦ DREAM RADIO</span><h2>Khám phá phổ nhạc</h2></div><div class="music-head-actions"><button id="musicFold" class="music-icon" type="button" aria-label="Thu gọn cài đặt nhạc" aria-expanded="true" title="Thu gọn cài đặt">−</button><button id="musicStop" class="music-icon" type="button" aria-label="Dừng nhạc" title="Dừng nhạc" hidden>■</button><button id="musicClose" class="music-icon" type="button" aria-label="Thu nhỏ trình phát, không dừng nhạc" title="Thu nhỏ trình phát">↘</button></div></div>
   <div id="musicSetup" class="music-setup">
     <form id="musicForm"><label for="musicUrl">Dán link nhạc</label><input id="musicUrl" type="url" placeholder="https://..." autocomplete="off" required maxlength="2048"><div class="music-form-row"><button type="submit" class="music-apply">Mở trình phát</button><button id="musicClear" type="button" class="music-outline">Xóa link</button></div></form>
     <p class="music-caption">YouTube · Spotify · SoundCloud · MP3, OGG, WAV, M4A. Nguồn khác mở bằng liên kết nếu không hỗ trợ nhúng.</p>
@@ -271,6 +288,7 @@ boot();
   <p id="musicStatus" class="music-caption" role="status">Chọn nhạc và bấm phát. Link được lưu riêng trên trình duyệt.</p>
   <a id="musicExternal" class="music-source" target="_blank" rel="noopener noreferrer" hidden>Mở tại nguồn nhạc ↗</a>
 </aside>
+<div id="musicBubble" class="music-bubble" aria-label="Điều khiển nhạc nền" hidden><button type="button" id="musicBubbleOpen" aria-label="Mở trình phát nhạc nền" title="Mở nhạc nền">♫</button><button type="button" id="musicBubbleStop" aria-label="Dừng nhạc nền" title="Dừng nhạc nền">■</button></div>
 <script>(function(){
 'use strict';
 const q=id=>document.getElementById(id), dock=q('musicDock'), setup=q('musicSetup'), player=q('musicPlayer'), urlInput=q('musicUrl'), status=q('musicStatus'), external=q('musicExternal'), audioControls=q('musicAudioControls'), volume=q('musicVolume'), loop=q('musicLoop');
@@ -298,18 +316,47 @@ function parseMusic(raw){
   if(/\.(mp3|ogg|oga|wav|m4a|aac|flac|opus|webm)$/i.test(u.pathname))return {kind:'audio',name:'Âm thanh trực tiếp',url:u.href};
   return {kind:'external',name:host==='zingmp3.vn'?'Zing MP3':host==='spotify.link'?'Spotify':'Nguồn nhạc',url:u.href};
 }
-function clearPlayer(){if(audio){audio.pause();audio.removeAttribute('src');audio.load();audio=null}player.replaceChildren();player.hidden=true;audioControls.hidden=true;external.hidden=true;external.removeAttribute('href');active='';current=null;}
+function clearPlayer(){
+  if(audio){const oldAudio=audio;audio=null;oldAudio.pause();oldAudio.removeAttribute('src');oldAudio.load()}
+  player.replaceChildren();player.hidden=true;audioControls.hidden=true;external.hidden=true;external.removeAttribute('href');active='';current=null;
+  q('musicStop').hidden=true;q('musicBubble').hidden=true;
+}
 function showSetup(show){setup.hidden=!show;dock.classList.toggle('folded',!show);q('musicFold').textContent=show?'−':'+';q('musicFold').setAttribute('aria-expanded',String(show));q('musicFold').setAttribute('aria-label',show?'Thu gọn cài đặt nhạc':'Mở cài đặt nhạc')}
-function showDock(){dock.hidden=false;showSetup(true);if(!current)tell('Dán link và mở trình phát. Nhạc chỉ chạy khi bạn bấm phát.');}
+function setCompact(value){
+  dock.classList.toggle('compact',value);
+  q('musicClose').textContent=value?'↗':'↘';
+  q('musicClose').setAttribute('aria-label',value?'Mở rộng trình phát':'Thu nhỏ trình phát, không dừng nhạc');
+  q('musicClose').title=value?'Mở rộng trình phát':'Thu nhỏ trình phát';
+}
+function showDock(){
+  q('musicBubble').hidden=true;dock.hidden=false;setCompact(false);showSetup(!current||current.kind==='external');
+  if(!current)tell('Dán link và mở trình phát. Nhạc chỉ chạy khi bạn bấm phát.');
+}
+function minimizeDock(){
+  if(!current||current.kind==='external'){
+    setCompact(false);dock.hidden=true;q('musicBubble').hidden=true;return;
+  }
+  if(current.kind==='audio'){
+    setCompact(false);dock.hidden=true;q('musicBubble').hidden=false;
+    // Audio remains mounted and playing; no call to pause(), load() or play().
+    return;
+  }
+  showSetup(false);setCompact(true);dock.hidden=false;q('musicBubble').hidden=true;
+  // Embedded video/player stays visible, with the same iframe and playback session.
+}
+function stopMusic(){
+  clearPlayer();setCompact(false);showSetup(true);dock.hidden=true;
+  tell('Đã dừng nhạc. Link vẫn được lưu.');
+}
 function makeFrame(src,name,height){const frame=document.createElement('iframe');frame.title='Trình phát '+name;frame.src=src;frame.style.height=height+'px';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';player.append(frame);return frame;}
 function startSource(source){
   if(active===source.url&&current){tell('Trình phát '+source.name+' đang mở. Dùng nút phát trong trình phát.');return}
   clearPlayer();current=source;active=source.url;external.href=source.url;external.hidden=false;external.textContent='Mở '+source.name+' ↗';
   if(source.kind==='external'){tell('Nguồn này chưa hỗ trợ phát trực tiếp trên web. Mở tại nguồn nhạc bên dưới. Với link rút gọn, hãy dùng link đầy đủ.');return}
-  player.hidden=false;
+  player.hidden=false;q('musicStop').hidden=false;
   if(source.kind==='audio'){
     const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.loop=loop.checked;a.volume=Number(volume.value);a.src=source.url;a.setAttribute('playsinline','');player.append(a);audio=a;audioControls.hidden=false;
-    a.addEventListener('playing',()=>tell('Đang phát nhạc nền. Bạn có thể tiếp tục cuộn kho nhân vật.'));
+    a.addEventListener('playing',()=>{if(audio===a)tell('Đang phát nhạc nền. Bấm ↘ để thu nhỏ thành nốt nhạc mà không dừng phát.')});
     a.addEventListener('pause',()=>{if(audio===a)tell('Nhạc đang tạm dừng.')});
     a.addEventListener('error',()=>{if(audio===a)tell('Không phát được file âm thanh. Kiểm tra link hoặc mở tại nguồn.')});
     tell('Bấm phát nếu trình duyệt yêu cầu.');a.play().catch(()=>{if(audio===a)tell('Bấm nút phát trong trình phát để bắt đầu.')});
@@ -317,7 +364,7 @@ function startSource(source){
     const params=new URLSearchParams({playsinline:'1',controls:'1',rel:'0',autoplay:'0',loop:'1'});
     if(source.list){params.set('list',source.list);params.set('listType','playlist')}else if(source.id){params.set('playlist',source.id)}
     const src='https://www.youtube-nocookie.com/embed/'+(source.id||'videoseries')+'?'+params.toString();
-    makeFrame(src,'YouTube',210).classList.add('youtube-frame');tell('Bấm phát trong YouTube. Video được giữ hiển thị; có thể tiếp tục nghe khi cuộn trong web.');
+    makeFrame(src,'YouTube',210).classList.add('youtube-frame');tell('Bấm phát trong YouTube. Bấm ↘ để thu nhỏ video và tiếp tục nghe khi cuộn trong web.');
   }else{
     makeFrame(source.src,source.name,source.height);tell('Bấm phát trong '+source.name+'. Thời lượng, âm lượng và lặp tùy nguồn nhạc.');
   }
@@ -325,8 +372,11 @@ function startSource(source){
 q('musicOpen').addEventListener('click',showDock);
 q('musicForm').addEventListener('submit',e=>{e.preventDefault();const s=parseMusic(urlInput.value);if(!s){tell('Vui lòng nhập đường dẫn HTTPS hợp lệ.');return}urlInput.value=s.url;save();startSource(s);if(s.kind!=='external')showSetup(false)});
 q('musicFold').addEventListener('click',()=>showSetup(setup.hidden));
-q('musicClose').addEventListener('click',()=>{clearPlayer();dock.hidden=true;showSetup(true)});
-q('musicClear').addEventListener('click',()=>{clearPlayer();urlInput.value='';save();tell('Đã xóa link nhạc.');urlInput.focus()});
+q('musicClose').addEventListener('click',()=>{if(dock.classList.contains('compact'))showDock();else minimizeDock()});
+q('musicStop').addEventListener('click',stopMusic);
+q('musicBubbleOpen').addEventListener('click',showDock);
+q('musicBubbleStop').addEventListener('click',stopMusic);
+q('musicClear').addEventListener('click',()=>{clearPlayer();setCompact(false);showSetup(true);urlInput.value='';save();tell('Đã xóa link nhạc.');urlInput.focus()});
 loop.addEventListener('change',()=>{if(audio)audio.loop=loop.checked;save()});volume.addEventListener('input',()=>{if(audio)audio.volume=Number(volume.value);save()});
 })();
 </script></body></html>
