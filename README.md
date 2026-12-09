@@ -1,23 +1,17 @@
-# Miền Mộng Mị — v1.0
+# Miền Mộng Mị — v1.1
 
-Website tĩnh responsive, gồm giao diện tím vũ trụ, thanh danh mục, hiệu ứng rơi và sao băng, menu tùy chỉnh, kho Char, tìm kiếm, lọc và trang quản trị demo.
+Website tĩnh responsive, giao diện tím vũ trụ, thanh danh mục Mộng Giao, hiệu ứng rơi và sao băng, kho Char, tìm kiếm, lọc và quản trị trực tuyến.
+
+## Quản trị
+Vào cuối website, chọn Quản trị và đăng nhập bằng tài khoản quản trị Supabase hiện có của chủ web. Phiên đăng nhập lưu trong bộ nhớ, không lưu mật khẩu vào mã nguồn hay trình duyệt. Tải lại trang cần đăng nhập lại.
+
+## Cơ sở dữ liệu
+Dùng chung dự án Supabase với Thánh Vực Tử Nguyệt, nhưng bảng riêng `public.mmm_characters` và `public.mmm_admin_users`. Khách chỉ đọc Char; người có quyền trong bảng admin mới được thêm, sửa, xóa. Chủ web hiện có đã được cấp quyền. Không dùng bảng Char hay bảng phân quyền của website cũ cho các thao tác quản trị Miền Mộng Mị. Không tự động nhập Char demo hoặc dữ liệu cũ trên trình duyệt.
+
+Cấp quyền cho khách khi bàn giao: tạo tài khoản Auth riêng và thêm UID vào `mmm_admin_users`, không thêm vào `admin_users` của website cũ. Không chia sẻ mật khẩu chủ web. Chỉ sử dụng public publishable key trong frontend. `firestore.rules` là tài liệu cấu hình cũ, không còn được sử dụng.
 
 ## Triển khai
-Phiên bản này gộp HTML, CSS, JavaScript và SVG vào index.html, không cần build.
-Với website phù hợp điều khoản GitHub Pages, vào Settings > Pages > Deploy from a branch > main > / (root) > Save.
-Nếu dùng cho mục đích thương mại không phù hợp điều khoản Pages, kết nối repository với dịch vụ hosting phù hợp, thư mục publish là root.
-Không lưu mật khẩu hoặc khóa bí mật trong repository.
+GitHub Pages: main, root. Dùng hosting phù hợp nếu hoạt động thương mại không phù hợp điều khoản Pages. Không cần build.
 
-## Chế độ demo
-Khi chưa kết nối Firebase, Admin và dữ liệu Char chỉ lưu trong localStorage trên trình duyệt. Không có xác thực Admin thật và không đồng bộ giữa các thiết bị. Đây là bản xem thử, chưa sẵn sàng bàn giao quản trị trực tuyến.
-
-## Cấu hình Admin trực tuyến
-1. Tạo dự án Firebase và Web App. Bật Email/Password trong Authentication và tạo tài khoản quản trị bằng mật khẩu mạnh.
-2. Tạo Firestore Database ở chế độ production; kiểm tra và publish nội dung firestore.rules.
-3. Tạo collection admins, document ID đúng UID tài khoản quản trị. Quyền dựa vào sự tồn tại của document; xóa document để thu hồi quyền. Không cho ứng dụng tự cấp quyền.
-4. Trong index.html, thay window.MMM_FIREBASE=null; bằng cấu hình Web App Firebase. Không sử dụng service account hoặc private key.
-5. Thêm domain hosting vào Authorized domains nếu cần.
-6. Kiểm thử xác thực, quyền ghi và đồng bộ giữa thiết bị trước khi bàn giao. Kho trực tuyến ban đầu trống; dữ liệu mẫu local không tự đồng bộ.
-7. Theo dõi hạn mức Firebase và không bật dịch vụ trả phí nếu chưa có sự đồng ý.
-
-Nội dung giới thiệu, Char mẫu và hình minh họa là bản mẫu; chưa có lượt xem, thả tim hoặc upload ảnh trực tiếp.
+## Kiểm thử
+Đã kiểm tra RLS bằng giao dịch rollback: anon đọc được; tài khoản không có quyền không ghi được; admin được thêm, sửa, xóa. Cần chủ web kiểm tra đăng nhập thật và thao tác trên trình duyệt sau khi triển khai.
