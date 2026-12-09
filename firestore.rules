@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function validChar() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['name','genre','desc','story','image','role','art','updatedAt']) && d.keys().hasOnly(['name','genre','desc','story','image','role','art','updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.genre is string && d.genre.size() > 0 && d.genre.size() <= 60
+        && d.desc is string && d.desc.size() > 0 && d.desc.size() <= 500
+        && d.story is string && d.story.size() <= 20000
+        && d.image is string && d.image.size() <= 2048 && (d.image == '' || d.image.matches('https://.*'))
+        && d.role is string && d.role.size() <= 2048 && (d.role == '' || d.role.matches('https://.*'))
+        && d.art in ['moon','rose','mist'] && d.updatedAt is int;
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    match /characters/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validChar();
+      allow delete: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
